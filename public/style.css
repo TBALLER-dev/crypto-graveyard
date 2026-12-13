@@ -1,0 +1,1509 @@
+@font-face{
+  font-family:"Barlow Semi Condensed";font-style:normal;font-weight:400;font-display:swap;
+  src:url("/fonts/barlow-semi-condensed-400.ttf") format("truetype");
+}
+@font-face{
+  font-family:"Barlow Semi Condensed";font-style:normal;font-weight:500;font-display:swap;
+  src:url("/fonts/barlow-semi-condensed-500.ttf") format("truetype");
+}
+@font-face{
+  font-family:"Barlow Semi Condensed";font-style:normal;font-weight:600;font-display:swap;
+  src:url("/fonts/barlow-semi-condensed-600.ttf") format("truetype");
+}
+@font-face{
+  font-family:"Barlow Semi Condensed";font-style:normal;font-weight:700;font-display:swap;
+  src:url("/fonts/barlow-semi-condensed-700.ttf") format("truetype");
+}
+@font-face{
+  font-family:Cinzel;font-style:normal;font-weight:400 900;font-display:swap;
+  src:url("/fonts/cinzel.ttf") format("truetype");
+}
+:root{color-scheme:dark;--bg:#100d19;--panel:#1d182b;--line:#493b5b;--lime:#d5fa88;--cream:#f8f0ff;--muted:#bcb1cd}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--cream);font-family:system-ui,sans-serif;line-height:1.5}
+body{--site-width:min(1800px,93%,calc(100% - 28px))}
+header,main,footer{width:var(--site-width);margin-inline:auto}
+header{padding:14px 0}
+footer{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:17px 0}
+header nav{
+  display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  align-items:center;gap:8px 16px;
+}
+header .brand{justify-self:start;min-width:0}
+header .brand[aria-current="page"]{color:var(--lime);text-decoration:none}
+header .nav-primary{display:flex;align-items:center;justify-content:center;gap:8px}
+header .nav-feature{
+  --nav-accent:var(--lime);
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;height:39px;
+  padding:4px clamp(8px,1.1vw,15px);border:1px solid color-mix(in srgb,var(--nav-accent) 47%,var(--bg));
+  border-radius:8px;background:color-mix(in srgb,var(--nav-accent) 13%,var(--bg));
+  color:var(--nav-accent);font-size:.93rem;font-weight:700;line-height:1.2;text-decoration:none;text-align:center;
+}
+header .nav-feature svg{flex:none}
+header .nav-lookup{justify-self:end}
+header .nav-lookup:hover{background:#344025;border-color:var(--nav-accent)}
+header .nav-lookup[aria-current="page"]{background:var(--nav-accent);border-color:var(--nav-accent);color:var(--bg)}
+header .nav-primary .nav-feature{
+  height:44px;padding-inline:clamp(9px,1.1vw,16px);position:relative;
+  font:700 clamp(.8rem,1.15vw,1.04rem)/1.1 Cinzel,Georgia,serif;
+  background:var(--nav-stone-overlay),url('/tombstone-stone.jpg') center / 165px auto;
+  box-shadow:inset 0 0 0 3px #100d1988,inset 0 0 0 4px color-mix(in srgb,var(--nav-rim) 35%,transparent);
+}
+header .nav-primary svg{width:21px;height:21px}
+header .nav-graveyard{
+  --nav-accent:#dfc6fb;--nav-rim:#bf9ae6;
+  --nav-stone-overlay:linear-gradient(165deg,#292534d1,#171320e8);
+}
+header .nav-resurrection{
+  --nav-accent:#88d9ac;--nav-rim:#b4aa64;
+  --nav-stone-overlay:linear-gradient(165deg,#183e31c9,#10241de8);
+}
+header .nav-primary .nav-feature:hover{
+  border-color:var(--nav-rim);box-shadow:inset 0 0 0 3px #100d1988,
+    inset 0 0 0 4px color-mix(in srgb,var(--nav-rim) 55%,transparent),
+    0 0 12px color-mix(in srgb,var(--nav-rim) 32%,transparent);
+}
+header .nav-primary .nav-feature[aria-current]{
+  color:#fff5e8;border-color:var(--nav-accent);
+  background:linear-gradient(color-mix(in srgb,var(--nav-rim) 22%,transparent),transparent),var(--nav-stone-overlay),
+    url('/tombstone-stone.jpg') center / 165px auto;
+}
+header .nav-primary .nav-feature[aria-current] svg{color:var(--nav-accent)}
+header .nav-feature:focus-visible{outline:2px solid var(--nav-accent);outline-offset:3px}
+@media(max-width:1000px){
+  header nav{grid-template-columns:minmax(0,1fr) auto;gap:6px 10px}
+  header .nav-primary{grid-column:1/-1;grid-row:2}
+  header .nav-lookup{grid-column:2;grid-row:1}
+}
+@media(max-width:420px){
+  header .brand{gap:6px}
+  header .brand-mark{width:20px;height:28px}
+  header .nav-lookup{font-size:.8rem;padding-inline:6px}
+  header .nav-primary{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);width:100%}
+  header .nav-primary .nav-feature{gap:4px;padding-inline:4px}
+  header .nav-primary svg{width:17px;height:17px}
+}
+#explore-graves{text-align:center}
+#plots[aria-labelledby="resurrection-heading"]{padding-top:0}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:.875rem}
+a{color:inherit}
+.brand{
+  display:inline-flex;align-items:center;gap:9px;min-height:44px;color:var(--cream);text-decoration:none;
+  font:700 clamp(1rem,2vw,1.56rem)/1.15 Cinzel,Georgia,serif;
+}
+.brand-mark{
+  display:grid;place-items:center;flex:none;width:24px;height:34px;padding-bottom:2px;
+  background:url('/carved-tombstone.png') center / 100% 100% no-repeat;
+}
+@media(min-width:1200px){
+  .brand-mark{width:29px;height:41px}
+  .brand-mark svg{width:16px;height:12px}
+}
+.brand:hover .brand-wordmark,.eyebrow{color:var(--lime)}
+nav a{text-decoration:none;color:var(--muted);font-weight:650}nav a:hover{color:var(--cream)}
+.hero{display:flex;align-items:center;isolation:isolate;position:relative;overflow:hidden;min-height:423px;padding:37px clamp(24px,6vw,65px);border:1px solid #46516a;border-radius:24px;background:#0e131a}
+.hero::before{content:"";position:absolute;inset:0 0 0 28%;z-index:-1;background:linear-gradient(90deg,#0e131a,transparent 33%),url('/graveyard.jpg') right center/cover no-repeat}
+@media(min-width:1200px){
+  .hero{min-height:max(423px,min(541px,calc((100vw - 56px) * .3921)))}
+}
+.hero-copy{max-width:470px}
+h1,h2,h3,p{margin-top:0}
+h1,h2{font-family:Georgia,serif;letter-spacing:-.057em}
+h1{font-size:clamp(3.52rem,7.92vw,7.13rem);line-height:.78;font-weight:500;margin-bottom:26px;color:#f9efff}
+h1 em{font-weight:400;font-style:normal;color:#e3c4ff}
+.eyebrow{font-size:.875rem;letter-spacing:.13em;font-weight:850;margin-bottom:20px}
+h2{font-size:clamp(1.94rem,4.4vw,3.52rem);line-height:1.04;margin-bottom:8px;overflow-wrap:anywhere}
+.lede{font-size:1.125rem;color:#e2d5ee;line-height:1.55;max-width:34ch;margin-bottom:22px}
+.coingecko-credit{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:.875rem}
+.coingecko-credit img{object-fit:contain}
+.hero>.coingecko-credit{position:absolute;right:14px;bottom:14px;padding:4px 8px;border-radius:6px;background:#0e131adb}
+.aftermath,#plots[aria-labelledby="daily-heading"]{
+  --home-section-space:clamp(20px,3.4vw,34px);
+  --home-content-gap:clamp(14px,1.87vw,21px);
+  --home-subtitle-gap:clamp(6px,1vw,10px);
+  --home-section-rule:linear-gradient(90deg,transparent,#8c729c70 17%,#8c729c70 83%,transparent);
+  padding-block:var(--home-section-space);
+}
+.aftermath{
+  --aftermath-value-height:clamp(2.2rem,5.06vw,3.52rem);
+  position:relative;isolation:isolate;
+  margin-top:var(--home-section-space);
+  text-align:center;
+}
+.aftermath::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 50% 28%,#38284280,transparent 69%),
+    linear-gradient(#171320c9,#17131db8),
+    url('/tombstone-stone.jpg') center / 660px auto;
+  mask-image:linear-gradient(90deg,transparent,#000 13% 87%,transparent),
+    linear-gradient(180deg,transparent,#000 24% 74%,transparent);
+  mask-composite:intersect;
+}
+#aftermath-title{font-size:clamp(1.6rem,3.2vw,2.4rem);font-weight:700;margin:0}
+#plots[aria-labelledby="daily-heading"]{
+  position:relative;isolation:isolate;padding-top:calc(var(--home-section-space) + 8px);
+  background:var(--home-section-rule) top / 100% 1px no-repeat;
+}
+#plots[aria-labelledby="daily-heading"]::before{
+  content:"";position:absolute;inset:8px 0 0;z-index:-1;pointer-events:none;
+  background:
+    linear-gradient(180deg,#100d1995,transparent 27%,#100d1924 72%,#100d1966),
+    url('/daily-graves-cemetery.jpg') center 87% / cover no-repeat;
+  mask-image:linear-gradient(90deg,transparent,#000 6% 94%,transparent),
+    linear-gradient(180deg,transparent,#000 16% 79%,transparent);
+  mask-composite:intersect;
+}
+@media(max-width:790px){
+  #plots[aria-labelledby="daily-heading"]::before{
+    background-position:center,42% 86%;
+    mask-image:linear-gradient(90deg,transparent,#000 4% 96%,transparent),
+      linear-gradient(180deg,transparent,#000 14% 84%,transparent);
+  }
+}
+#daily-header{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;
+  gap:var(--home-subtitle-gap) 14px;text-align:left;
+}
+#daily-heading{font-size:clamp(1.76rem,3.52vw,2.64rem);font-weight:700;margin:0}
+#daily-header>a{
+  display:inline-flex;align-items:center;min-height:36px;padding:5px 11px;
+  border:1px solid #dfc6fb66;border-radius:7px;
+  color:#dfc6fb;font-size:.875rem;font-weight:650;text-decoration:none;white-space:nowrap;
+}
+#daily-header>a:hover{background:#dfc6fb1c;border-color:#dfc6fb}
+#daily-note{grid-column:1/-1;color:var(--muted);font-size:.95rem;margin:0}
+.aftermath-stats{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:10px;
+  margin:calc(var(--home-content-gap) - 3px - var(--aftermath-value-height) * .15) 0 0;
+  padding-bottom:6px;
+}
+#plots[aria-labelledby="daily-heading"] .stones{margin-top:var(--home-content-gap)}
+.aftermath-stat{min-width:0;position:relative;display:flex;flex-direction:column}
+.aftermath-stat::before{
+  content:"";position:absolute;inset:-12% 2% -8%;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse at center,color-mix(in srgb,currentColor 11%,transparent),transparent 68%);
+}
+.aftermath-stat:not(:last-child)::after{
+  content:"◇";position:absolute;top:5%;bottom:5%;left:100%;width:10px;
+  display:grid;place-items:center;pointer-events:none;color:#a894b382;font-size:.66rem;
+  background:
+    linear-gradient(transparent,#a894b370) center top / 1px calc(50% - 6px) no-repeat,
+    linear-gradient(#a894b370,transparent) center bottom / 1px calc(50% - 6px) no-repeat;
+}
+.aftermath-stat dt{order:1;color:var(--muted);font-size:.9625rem;font-weight:400;margin-top:3px}
+.aftermath-stat dd{
+  display:grid;grid-template-rows:36px calc(var(--aftermath-value-height) * 1.15);place-items:center;gap:2px;margin:0;
+  font:600 clamp(2.0125rem,4.6vw,3.1625rem)/1 "Barlow Semi Condensed",sans-serif;
+  font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+.aftermath-icon{display:block}
+.aftermath .aftermath-icon{width:36px;height:36px}
+.aftermath-buried{color:var(--lime)}
+.aftermath-decline{color:#dfc6fb}
+.aftermath-fall{color:#e8a9c2}
+.aftermath-watch{color:#75dca7}
+.aftermath-stat:is(.aftermath-decline,.aftermath-fall) dd{font-size:calc(var(--aftermath-value-height) * 1.15)}
+.aftermath-label-tail{display:inline-flex;align-items:baseline;white-space:nowrap}
+.aftermath-method{display:inline-block}
+.aftermath-method summary{list-style:none;cursor:pointer;padding-inline:3px;color:var(--cream)}
+.aftermath-method summary::-webkit-details-marker{display:none}
+.aftermath-method>span{
+  position:absolute;top:100%;left:50%;translate:-50% 0;z-index:2;
+  width:min(19rem,calc(100vw - 48px));margin-top:6px;padding:10px 12px;
+  border:1px solid var(--line);border-radius:8px;background:var(--panel);
+  color:var(--cream);font-size:.8125rem;text-align:left;white-space:normal;box-shadow:0 4px 14px #100d19;
+}
+@media(max-width:680px){
+  .aftermath-stats{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    row-gap:calc(19px - var(--aftermath-value-height) * .15);
+  }
+  .aftermath-stat:nth-child(2)::after{content:none}
+  .aftermath-stats::after{
+    content:"";grid-area:2 / 1 / 3 / -1;height:1px;translate:0 calc((19px - var(--aftermath-value-height) * .15) / -2);
+    background:var(--home-section-rule);pointer-events:none;
+  }
+  .aftermath-stat:nth-child(3){grid-area:2 / 1}
+  .aftermath-stat:nth-child(4){grid-area:2 / 2}
+  .aftermath-decline .aftermath-method>span{left:auto;right:0;translate:none}
+  .aftermath-fall .aftermath-method>span{left:0;translate:none}
+}
+@media(max-width:560px){
+  .hero>.coingecko-credit{bottom:6px}
+  .hero-copy>.primary{margin-bottom:22px}
+}
+.primary,button{display:inline-flex;align-items:center;justify-content:center;font:inherit;font-weight:800;background:var(--lime);color:#171b0f;border:1px solid transparent;border-radius:8px;padding:10px 15px;min-height:46px;text-decoration:none;cursor:pointer}
+.primary:hover,button:hover{filter:brightness(.93)}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--lime);outline-offset:4px}
+#plots,#lookup-section,#case,#shelf{padding:26px 0;scroll-margin-top:12px}
+.section-head,.case-header,.dialog-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.section-head p,.source-note,#identity,#saved-status,#archive-activity{color:var(--muted)}
+.section-head p{margin-bottom:0}
+.sort{display:flex;gap:9px;align-items:center;margin:0;font-size:.875rem}
+select,input{font:inherit;border:1px solid #615172;background:#221a2f;color:var(--cream);padding:9px 12px;border-radius:8px;min-height:46px}
+/* Stone faces and bases frame the live data without baking text into the material. */
+.stones{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:clamp(24px,3vw,36px) clamp(14px,2vw,26px);margin:24px 0 25px;
+}
+.stones:not(.resurrection-grid){column-gap:clamp(12px,1.4vw,20px)}
+.stone-plot,.tombstone{
+  --stone-mint:#b8fb72;--stone-rose:#ffc0d2;--stone-purple:#d7caff;--stone-gold:#ffe0a7;
+  --grave-side:clamp(12px,1.65vw,22px);--grave-bottom:20px;--grave-control-drop:12px;
+  --grave-plate-height:31px;--grave-rose-width:clamp(23px,2.3vw,30px);--grave-rose-height:22px;
+  --grave-control-gap:4px;--grave-finance-font:"Barlow Semi Condensed",sans-serif;
+}
+.stone-plot{position:relative;display:flex;flex-direction:column;min-width:0}
+.stone-plot>.tombstone{flex:1}
+.stone-download,.stone-flower{
+  position:absolute;z-index:1;
+  bottom:calc(var(--grave-bottom) + 1px);
+  height:var(--grave-plate-height);min-height:0;border:0;line-height:1;
+}
+.stone-download{
+  right:var(--grave-side);bottom:calc(var(--grave-bottom) + 41px);width:24px;height:24px;padding:0;border-radius:5px;
+  opacity:0;pointer-events:none;background:#17151ac7;color:var(--cream);font:600 1rem var(--grave-finance-font);
+}
+.stone-flower{
+  left:calc(var(--grave-side) + 1px);
+  bottom:calc(var(--grave-bottom) + 1px + (var(--grave-plate-height) - var(--grave-rose-height)) / 2 - var(--grave-control-drop));
+  display:flex;align-items:center;gap:2px;
+  width:var(--grave-rose-width);height:var(--grave-rose-height);padding:0 1px;border-radius:7px;
+  --stone-control-fill:linear-gradient(#29282b,#101012);color:#faf3f3;font-size:.65rem;
+  box-shadow:inset 0 1px 1px #fff2,0 2px 4px #000a;
+}
+.stone-rose-count{font:600 .64rem/1 var(--grave-finance-font);font-variant-numeric:tabular-nums;white-space:nowrap}
+.stone-flower-compact{width:36px;gap:0}
+.stone-flower-compact .stone-rose-count{font-size:.47rem}
+.stone-flower-compact .stone-flower-bloom{font-size:.5rem}
+.stone-download:hover{background:#38272f;filter:none}
+.stone-flower:hover{filter:brightness(1.16)}
+.stone-plot:focus-within>.stone-download{opacity:1;pointer-events:auto}
+@media(hover:hover){.stone-plot:hover>.stone-download{opacity:1;pointer-events:auto}}
+@media(hover:none) and (pointer:coarse){.stone-plot>.stone-download{display:none}}
+.tombstone{
+  --stone:var(--stone-mint);--stone-tint:#28282b;--rim:#79777f;--grave-filter:none;
+  position:relative;isolation:isolate;display:flex;flex-direction:column;container-type:inline-size;
+  align-items:center;justify-content:flex-start;min-width:0;gap:0;
+  padding:clamp(25px,3.6vw,42px) var(--grave-side) var(--grave-bottom);
+  text-align:center;text-decoration:none;cursor:pointer;font-weight:800;color:#f8f7fa;border:1px solid transparent;border-radius:32px 32px 7px 7px;
+  background:transparent;
+}
+.tombstone:not(.resurrection-card)::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:url('/carved-tombstone.png') center/100% 100% no-repeat;
+  filter:var(--grave-filter) drop-shadow(0 7px 7px #040308cc);
+}
+.tombstone:not(.resurrection-card):hover,.tombstone:not(.resurrection-card):focus-visible{
+  filter:brightness(1.09);
+}
+.tombstone:not(.resurrection-card){font-family:var(--grave-finance-font)}
+.tombstone:not(.resurrection-card) .ticker{
+  width:76%;font-size:1.2rem;line-height:1.2rem;font-weight:600;letter-spacing:.03em;text-shadow:none;
+}
+.tombstone[data-tone="rose"]{--stone:var(--stone-rose);--grave-filter:sepia(.18) hue-rotate(280deg)}
+.tombstone[data-tone="purple"]{--stone:var(--stone-purple);--grave-filter:sepia(.16) hue-rotate(219deg)}
+.tombstone[data-tone="gold"]{--stone:var(--stone-gold);--grave-filter:sepia(.3)}
+.tombstone:not(.resurrection-card) .seal{
+  color:var(--stone);border-color:color-mix(in srgb,var(--stone) 50%,#353138);
+  box-shadow:0 0 13px color-mix(in srgb,var(--stone) 25%,transparent),inset 0 1px 3px #fff2;
+}
+.tombstone:not(.resurrection-card) .token-name{
+  display:block;width:76%;height:calc(clamp(.95rem,calc(10cqi * var(--grave-type-scale,1)),1.5rem) * 2.12);padding:6px 0 2px;
+  font-family:Cinzel,Georgia,serif;font-weight:600;align-content:end;letter-spacing:normal;text-shadow:none;
+}
+.tombstone:not(.resurrection-card) .stone-name-long{font-size:clamp(.76rem,calc(8.3cqi * var(--grave-type-scale,1)),1.25rem)}
+.tombstone:not(.resurrection-card) .stone-name-extra-long{
+  font-size:clamp(.61rem,calc(6.7cqi * var(--grave-type-scale,1)),1rem);line-height:1.05;
+}
+.tombstone:not(.resurrection-card) .fall{
+  font-size:clamp(1.045rem,2.2275vw,1.926rem);font-weight:700;margin-top:2px;letter-spacing:normal;text-shadow:none;
+}
+.seal{
+  font-size:1.38rem;display:grid;place-items:center;position:relative;border:1px solid #a7b0a777;border-radius:50%;
+  width:37px;height:37px;line-height:1;color:var(--stone);margin-bottom:7px;
+  background:#0c10118a;box-shadow:inset 0 2px 5px #0009,0 1px 0 #d0d7cd30;
+}
+.seal-logo{
+  position:absolute;inset:0;margin:auto;object-fit:contain;border-radius:50%;opacity:0;
+}
+.seal-logo.is-loaded{opacity:1}
+.ticker{
+  max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  font-size:.8rem;letter-spacing:.1em;color:var(--stone);text-shadow:0 1px 2px #0a0c0b;
+}
+.token-name{
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
+  width:100%;height:2.3em;overflow-wrap:anywhere;
+  font:750 clamp(.95rem,calc(10cqi * var(--grave-type-scale,1)),1.5rem)/1.15 system-ui,sans-serif;align-content:center;
+}
+.fall{font-weight:850;font-size:clamp(1.55rem,3.3vw,2.85rem);letter-spacing:-.035em;color:var(--stone);line-height:1.05;margin-top:8px}
+.tombstone:not(.resurrection-card) .fall-label{height:2.2em;font-weight:400}
+.fall,.pulse{font-variant-numeric:tabular-nums}
+.fall-label{
+  display:grid;place-items:center;width:100%;height:2.4em;
+  font-size:clamp(.75rem,calc(6.5cqi * var(--grave-type-scale,1)),.875rem);line-height:1.2;color:#f0efee;font-weight:450;
+}
+.stone-reading{
+  display:grid;gap:2px;color:#f0efee;font-size:clamp(.75rem,calc(6.5cqi * var(--grave-type-scale,1)),.875rem);
+  line-height:1.25;font-weight:550;min-width:0;
+}
+.stone-reading strong{color:var(--cream);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tombstone>.stone-reading{margin-top:5px}
+.tombstone>.rip-date,.tombstone>.pulse{
+  display:flex;align-items:center;justify-content:center;gap:4px;color:var(--stone);white-space:nowrap;
+}
+.rip-date>span::after,.pulse>span::after{content:" ·"}
+.tombstone>.rip-date{margin:3px 0 11px;font-size:clamp(.65rem,calc(6.2cqi * var(--grave-type-scale,1)),.875rem)}
+.rip-date strong{color:inherit;font-weight:600}
+.tombstone>.pulse{font-size:clamp(.66rem,6.3cqi,.875rem);font-weight:400;margin:9px 0 3px}
+.pulse strong{color:inherit;font-weight:600}
+.stone-source{
+  display:grid;place-items:center;width:100%;height:12px;flex:none;
+  font-size:.56rem;line-height:1.1;color:#dedbe0;white-space:nowrap;
+}
+.stone-footer{
+  position:relative;top:var(--grave-control-drop);
+  display:flex;justify-content:center;width:100%;margin-top:auto;
+}
+.case-link{
+  display:flex;justify-content:center;align-items:center;gap:5px;min-width:0;
+  width:min(72%,calc(100% - 2 * (max(var(--grave-rose-width),33px) + var(--grave-control-gap))));
+  min-height:var(--grave-plate-height);padding:3px;
+  border-radius:10px;
+  --stone-control-fill:linear-gradient(#2625269c,#141315d9);
+  color:#fff;font:600 clamp(.66rem,calc(6.8cqi * var(--grave-type-scale,1)),.95rem)/1.15 var(--grave-finance-font);
+  text-shadow:0 1px 2px #000b;white-space:nowrap;
+  box-shadow:inset 0 1px 1px #fff2,0 1px 3px #0009;
+}
+.stone-flower,.case-link{
+  border:2px solid transparent;
+  background:var(--stone-control-fill) padding-box,
+    linear-gradient(155deg,#d9d6cc40,#23212345 55%,#14131580) border-box,
+    url('/tombstone-stone.jpg') center / 96px auto border-box;
+}
+.case-link::after{content:"→";font-size:1.1em}
+@container(max-width:170px){
+  .case-link{white-space:normal;text-wrap:balance}
+  .case-link::after{content:none}
+}
+@container(max-width:130px){.case-link{padding-inline:2px;font-size:.625rem}}
+#tombstone-preview-card .case-link{width:min(85%,180px)}
+.source-note{font-size:.875rem;margin-bottom:0}
+#lookup-section,#case,#shelf{border-top:1px solid var(--line)}
+#lookup{max-width:575px}label{display:block;font-weight:750;font-size:.9rem;margin-bottom:8px}
+.field,.actions{display:flex;gap:8px}.actions{flex-wrap:wrap;align-items:center}input{flex:1;min-width:0}
+.quiet{background:transparent;border-color:#6c5a80;color:var(--cream)}
+#status{margin:12px 0;color:var(--lime)}#status:empty{margin:6px 0}
+.lookup-tools{color:var(--muted);max-width:575px}.lookup-tools summary{cursor:pointer;padding:6px 0}.lookup-tools .actions{margin-top:8px}
+dialog{background:#1d172a;color:var(--cream);border:1px solid #81649a;border-radius:18px;padding:clamp(18px,5vw,34px);width:min(590px,calc(100% - 28px));max-height:calc(100% - 28px)}
+dialog::backdrop{background:#0e0919c9;backdrop-filter:blur(5px)}
+.dialog-head{margin-bottom:8px}.dialog-head p{margin:0}.source-link{padding:8px;color:var(--muted)}
+#archive-note{margin:10px 0;color:#e0d5eb}
+#identity{font-size:.9rem;overflow-wrap:anywhere}.case-header>div{max-width:100%}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));gap:10px;margin:13px 0}
+.metric,.history{border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:16px}
+.metric span{display:block;color:var(--muted);font-size:.9rem}.metric strong{display:block;font-size:clamp(1.1rem,3vw,1.7rem);margin-top:5px;overflow-wrap:anywhere}
+.history p{color:var(--muted);margin:8px 0}.history h3{margin-bottom:8px}canvas{width:100%;height:auto;display:block}
+#saved{display:flex;gap:8px;flex-wrap:wrap}[hidden]{display:none!important}
+@media(max-width:790px){.stones{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{min-height:351px}}
+@media(max-width:560px){header{font-size:.875rem}.hero{min-height:459px;align-items:flex-end;padding-block:19px}.hero::before{inset:0 0 auto;height:284px;background:linear-gradient(0deg,#0e131a,transparent 38%),url('/graveyard.jpg') 70% center/cover no-repeat}.hero h1{font-size:clamp(2.82rem,12.3vw,4.4rem)}.hero-copy{max-width:300px}.lede{font-size:1rem}}
+@media(prefers-reduced-motion:reduce){.tombstone{transition:none}}
+#token-valuation{margin:18px 0}
+#token-valuation h3{margin-bottom:8px}
+#token-valuation p{color:var(--muted);font-size:.875rem;margin-bottom:8px}
+.valuation-panel{padding:12px 14px;border:1px solid var(--line);border-radius:9px;background:var(--panel);margin-bottom:8px}
+.valuation-panel h4{margin:0 0 5px}
+#lookup-section{padding-top:8px;border-top:0}
+.lookup-hero{
+  min-height:260px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
+  padding:22px clamp(16px,4vw,55px);border:1px solid #50613b;border-radius:14px;
+  background:
+    linear-gradient(90deg,#101611 22%,#101611d9 43%,#10161132 68%,transparent 86%),
+    url('/find-a-grave-lantern.jpg') right 47% / auto max(100%,30vw) no-repeat #101611;
+}
+.lookup-hero .eyebrow{margin-bottom:6px;font-size:.77rem}
+#lookup-title{margin-bottom:6px}
+.lookup-lede{margin:0 0 14px;color:#e2ecd3}
+#lookup{width:100%;max-width:560px}
+.lookup-input{position:relative;display:flex;flex:1;min-width:0}
+.lookup-input svg{position:absolute;left:12px;top:50%;translate:0 -50%;color:var(--lime);pointer-events:none}
+.lookup-input input{width:100%;padding-inline:39px 10px;background:#151b16;border-color:#6a8051}
+.lookup-input input::placeholder{color:#cbd5c1}
+.lookup-examples{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin:8px 0;color:#cbd5c1;font-size:.77rem}
+.lookup-examples button{min-height:27px;padding:2px 7px;color:var(--lime);border-color:#62754c;background:#141b14b3}
+.lookup-hero .coingecko-credit{font-size:.73rem}
+#lookup-page #status:not(:empty){
+  margin:12px 0 8px;padding:7px 10px;border-left:2px solid #667c4b;color:var(--muted);background:#1b20194d;
+}
+#lookup-page #status[data-kind="loading"]{color:var(--lime)}
+#lookup-page #status[data-kind="error"]{border-color:#af728d;color:#f0bccb}
+#search-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.lookup-result{
+  min-width:0;padding:12px;border:1px solid var(--line);border-radius:10px;background:#1b1625;
+}
+.lookup-result-identity{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:1px 8px}
+.lookup-result-identity h3,.lookup-result-identity p{margin:0;overflow-wrap:anywhere}
+.lookup-result-identity h3{color:var(--lime);font:700 1.3rem/1.1 "Barlow Semi Condensed",sans-serif}
+.lookup-result-identity p{grid-column:2;grid-row:2;color:var(--cream);font-size:.87rem}
+.lookup-result-logo{
+  grid-row:span 2;position:relative;display:grid;place-items:center;width:36px;height:36px;
+  border:1px solid var(--line);border-radius:50%;background:var(--panel);color:var(--lime);overflow:hidden;
+}
+.lookup-result-logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0}
+.lookup-result-logo img.is-loaded{opacity:1}
+.lookup-result-status{grid-column:3;grid-row:1 / span 2;color:var(--muted);font-size:.76rem;text-align:right}
+.lookup-result-mint{display:block;margin:8px 0;color:var(--muted);font-size:.73rem;overflow-wrap:anywhere}
+.lookup-result-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px 9px;margin:8px 0}
+.lookup-result-metrics dt{color:var(--muted);font-size:.72rem;line-height:1.25}
+.lookup-result-metrics dd{
+  margin:2px 0 0;color:var(--cream);overflow-wrap:anywhere;
+  font:600 1.05rem/1.15 "Barlow Semi Condensed",sans-serif;font-variant-numeric:tabular-nums;
+}
+.lookup-result-actions button,.lookup-result-actions a,.saved-grave button{
+  min-height:34px;padding:4px 9px;border:1px solid var(--line);border-radius:6px;font-size:.8rem;
+}
+.lookup-result-actions a{display:inline-flex;align-items:center;text-decoration:none}
+.lookup-result-actions a:hover{border-color:var(--lime)}
+.lookup-empty,.saved-grave{padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#1b1625}
+.lookup-empty p{margin:2px 0 0;color:var(--muted);font-size:.85rem}
+#saved-status:empty{display:none}
+.saved-grave{display:flex;align-items:center;gap:7px}
+.saved-grave button:first-child{min-width:0;overflow-wrap:anywhere;text-align:left}
+@media(max-width:720px){
+  .lookup-hero{
+    min-height:243px;
+    background-image:linear-gradient(90deg,#101611f5,#101611cf 64%,#10161157),url('/find-a-grave-lantern.jpg');
+    background-position:center,67% center;background-size:auto,auto 100%;
+  }
+  #search-results{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:390px){.lookup-result-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.stone-summary{
+  width:100%;padding:13px clamp(3px,1.6cqi,5px);border-block:1px solid transparent;display:grid;row-gap:9px;
+  background:
+    linear-gradient(#aeb3ad69,#aeb3ad69) top center/86% 1px no-repeat,
+    linear-gradient(#aeb3ad69,#aeb3ad69) bottom center/86% 1px no-repeat,
+    linear-gradient(#aeb3ad66,#aeb3ad66) center/1px calc(100% - 26px) no-repeat,#0b0a104a;
+  background-origin:border-box;
+}
+.stone-headings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.stone-heading{
+  justify-self:center;padding:3px clamp(4px,4cqi,10px);
+  border:1px solid color-mix(in srgb,var(--stone) 33%,transparent);border-radius:9px;
+  color:var(--stone);background:color-mix(in srgb,var(--stone) 9%,#18191a);
+  font-size:clamp(.59rem,calc(6.4cqi * var(--grave-type-scale,1)),.88rem);line-height:1.1;font-weight:600;text-transform:uppercase;white-space:nowrap;
+}
+.stone-comparison{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-rows:auto auto;gap:7px 4px;
+}
+.stone-comparison>.stone-reading{
+  grid-row:span 2;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);
+  color:#c9c6cc;font-size:clamp(.65rem,calc(6.8cqi * var(--grave-type-scale,1)),.95rem);font-weight:500;
+}
+.stone-comparison>.stone-reading>span{align-self:end;line-height:1.15;text-wrap:balance}
+.stone-comparison strong{
+  min-width:0;overflow:hidden;font-size:clamp(.735rem,9.25cqi,1.2rem);line-height:clamp(.8125rem,calc(10.2cqi * var(--grave-type-scale,1)),1.33rem);font-weight:600;font-variant-numeric:tabular-nums;
+}
+@container(max-width:145px){
+  .stone-summary{row-gap:11px}
+  .stone-comparison{grid-template-rows:minmax(2.35em,auto) auto;font-size:clamp(.59rem,calc(6.2cqi * var(--grave-type-scale,1)),.875rem)}
+  .stone-comparison>.stone-reading>span{align-self:center}
+}
+@media(max-width:360px){.stones{grid-template-columns:minmax(0,1fr)}}
+#archive-heading{
+  display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+  min-height:180px;padding:17px clamp(20px,4vw,55px);
+  border:1px solid var(--line);border-radius:14px;
+  background:
+    radial-gradient(ellipse at 49% 63%,#6a47884a,transparent 52%),
+    linear-gradient(90deg,#15101f 32%,#15101fa0 46%,#15101f40 63%,transparent 82%),
+    url('/burial-grounds-entrance.jpg') right 55% / 65% auto no-repeat #15101f;
+}
+#archive-heading p{margin:0;color:var(--muted);max-width:48ch}
+@media(max-width:640px){
+  #archive-heading{
+    min-height:162px;
+    background-position:center,70% 50%;background-size:auto,cover;
+    background-image:linear-gradient(90deg,#15101ff2,#15101fc7 62%,#15101f54),
+      url('/burial-grounds-entrance.jpg');
+  }
+}
+#archive-actions{
+  display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;
+  margin:14px 0 14px;padding-bottom:14px;border-bottom:1px solid var(--line);
+}
+#archive-actions .plot-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#archive-actions .plot-actions>*{min-height:40px;padding:6px 11px;font-size:.875rem}
+#plot-count{font-size:.9rem;font-weight:650;color:var(--muted);font-variant-numeric:tabular-nums}
+#tombstone-status:empty{display:none}
+#tombstone-eligibility{margin:16px 0;padding:14px 16px;border:1px solid var(--line);border-radius:9px;background:var(--panel)}
+#tombstone-eligibility h3{margin:0 0 6px;font-size:1rem}
+#tombstone-failures{margin:0;padding-left:20px;color:var(--muted)}
+#tombstone-failures li+li{margin-top:4px}
+
+#archive-toolbar{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+#archive-toolbar input,#archive-toolbar button{
+  height:44px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--panel);
+  color:var(--cream);font-size:.9rem;
+}
+.archive-search{position:relative;flex:1 1 auto;min-width:0}
+.archive-search svg{position:absolute;pointer-events:none;color:var(--muted);top:50%;translate:0 -50%}
+.archive-search svg{left:13px}
+.archive-search input{width:100%;padding:0 12px 0 38px}
+.archive-search input::placeholder{color:var(--muted)}
+.archive-sort{position:relative;flex:0 1 345px;min-width:0}
+#archive-toolbar #archive-sort-trigger{
+  display:flex;justify-content:flex-start;gap:10px;width:100%;padding:0 12px;text-align:left;
+}
+#archive-sort-caption{flex:none;color:var(--muted);font-weight:500}
+#archive-sort-value{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#archive-sort-trigger svg{flex:none;margin-left:auto;color:var(--muted)}
+#archive-sort-trigger[aria-expanded="true"] svg{transform:rotate(180deg)}
+#archive-sort-options{
+  position:absolute;z-index:12;top:calc(100% + 6px);right:0;
+  width:max(100%,min(19rem,calc(100vw - 36px)));max-height:min(430px,52vh);overflow:auto;
+  padding:5px;border:1px solid #806a94;border-radius:8px;background:var(--panel);
+  box-shadow:0 8px 20px #080610b3;
+}
+.archive-sort-category{padding:5px 9px 2px;color:var(--muted);font-size:.72rem;font-weight:650}
+#archive-sort-options>[role="group"]+[role="group"]{margin-top:4px;padding-top:3px;border-top:1px solid var(--line)}
+#archive-sort-options [role="option"]{
+  display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;
+  min-height:32px;padding:4px 9px;border-radius:4px;cursor:pointer;font-size:.86rem;
+}
+#archive-sort-options [role="option"]:hover,#archive-sort-options [role="option"]:focus-visible{background:#322844}
+#archive-sort-options [role="option"]:focus-visible{outline:1px solid #dfc6fb;outline-offset:-1px}
+#archive-sort-options [aria-selected="true"]{color:#dfc6fb}
+#archive-sort-options [aria-selected="true"]::after{content:"✓"}
+#plots[aria-labelledby="plots-title"] .tombstone .ticker{font-size:1.38rem;line-height:1.38rem}
+#plots[aria-labelledby="plots-title"] .tombstone .token-name{
+  width:64%;height:calc(clamp(.95rem,calc(10cqi * var(--grave-type-scale,1)),1.5rem) * 2.12 - .18rem);padding-bottom:5px;
+}
+#archive-toolbar button{gap:6px;padding:0 12px;white-space:nowrap}
+#archive-toolbar button:hover{background:#292037;border-color:#81649a;filter:none}
+#archive-toolbar:not([hidden]) + #plot-panel .stones{margin-top:20px}
+@media(max-width:720px){
+  #archive-toolbar{flex-wrap:wrap}
+  .archive-search{flex:1 0 100%}
+  .archive-sort{flex:1 1 0}
+  #archive-sort-options{right:auto;left:0}
+}
+#resurrection-intro{
+  position:relative;isolation:isolate;overflow:hidden;
+  min-height:clamp(320px,30.6vw,401px);display:grid;align-items:center;
+  margin:24px 0 0;
+  padding:clamp(25px,2.9vw,41px);
+  border:1px solid #395b46;border-radius:12px;background:#0a2119;
+}
+#resurrection-intro::before{
+  content:"";position:absolute;z-index:-1;top:0;bottom:0;
+  right:calc(-1 * clamp(4px,1.2vw,22px));aspect-ratio:2000 / 630;
+  background:url('/resurrection-growth-hd.jpg') center / cover no-repeat;
+  /* Keep the artwork soft behind the live heading. */
+  mask-image:linear-gradient(90deg,transparent 42%,#000 52%);
+}
+.resurrection-intro-copy{max-width:min(56%,650px)}
+.resurrection-intro-copy .resurrection-eyebrow{
+  color:#7bcfa4;font:600 clamp(.62rem,1.15vw,.84rem)/1.3 ui-monospace,monospace;
+  letter-spacing:.025em;margin:0 0 20px;
+}
+#resurrection-heading{
+  color:#edf7e5;font:500 clamp(2.42rem,6.6vw,5.63rem)/.98 Georgia,serif;
+  letter-spacing:-.055em;margin:0 0 18px;
+}
+.resurrection-intro-copy>p{color:#e2eccf;font-size:clamp(1rem,2vw,1.32rem);margin:0 0 17px}
+#resurrection-totals{
+  width:fit-content;max-width:100%;padding:7px 10px;border:1px solid #739e8370;border-radius:6px;
+  background:#183a2cce;color:#b8d7c4;font:600 clamp(.65rem,1.15vw,.82rem)/1.35 ui-monospace,monospace;
+  text-transform:uppercase;
+}
+.resurrection-intro-copy details{color:#d4ecb6;font-size:.875rem}
+.resurrection-intro-copy > details > summary{
+  display:block;width:fit-content;padding:10px 17px;border:1px solid #6ff0ae;border-radius:32px;
+  background:#2be08b;color:#092419;cursor:pointer;font-weight:800;list-style:none;
+}
+.resurrection-intro-copy > details > summary::-webkit-details-marker{display:none}
+.resurrection-intro-copy > details > summary::after{content:" →"}
+.resurrection-intro-copy > details[open] > summary::after{content:" ↑"}
+#resurrection-method{max-width:54ch;margin:9px 0 0;color:#e2eccf;line-height:1.35}
+.resurrection-requirements{list-style:none;margin:0;padding:0;display:grid;gap:3px}
+.resurrection-requirements li{
+  display:grid;grid-template-columns:14px 4.5rem minmax(0,1fr);
+  align-items:baseline;gap:6px;
+}
+.resurrection-requirements strong{color:#bcf59f;font-size:1.05rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+.resurrection-check{color:#75dca7}
+.resurrection-spike{border-top:1px solid #739e8359;margin-top:7px;padding-top:6px}
+.resurrection-spike strong{display:flex;align-items:center;gap:5px;color:#f3cd84}
+.resurrection-spike p{margin:2px 0 0}
+.resurrection-method-info{position:relative;width:fit-content;margin-top:5px}
+.resurrection-method-info summary{
+  color:#b8c9b7;cursor:pointer;font-size:.74rem;list-style:none;
+}
+.resurrection-method-info summary::-webkit-details-marker{display:none}
+.resurrection-method-note{
+  position:absolute;z-index:2;bottom:calc(100% + 5px);left:0;
+  width:min(19rem,calc(100vw - 80px));margin:0;padding:8px 10px;
+  border:1px solid #739e8359;border-radius:6px;background:#132a21;color:#d8e6d5;font-size:.74rem;
+}
+#resurrection-status{margin:14px 0 0;color:var(--muted)}
+.resurrection-grid{
+  grid-template-columns:repeat(3,minmax(0,400px));justify-content:center;
+  gap:clamp(12px,1.5vw,28px);
+}
+.resurrection-grid{position:relative;isolation:isolate}
+.revival-atmosphere{
+  position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(ellipse 49% 16% at 37% 9%,#eec35c4e,transparent),
+    radial-gradient(ellipse 48% 18% at 70% 16%,#2799634b,transparent),
+    radial-gradient(ellipse 49% 17% at 24% 34%,#2897624e,transparent),
+    radial-gradient(ellipse 52% 15% at 63% 39%,#e3b94f3e,transparent),
+    radial-gradient(ellipse 53% 19% at 75% 63%,#2598624f,transparent),
+    radial-gradient(ellipse 48% 14% at 31% 69%,#edc55736,transparent),
+    radial-gradient(ellipse 53% 16% at 48% 91%,#2799624c,transparent),
+    radial-gradient(ellipse 38% 12% at 78% 94%,#d9b14b32,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 10% 90%,transparent),
+    linear-gradient(180deg,transparent,#000 3% 97%,transparent);
+  mask-composite:intersect;
+}
+.revival-atmosphere::before,.revival-atmosphere::after{
+  content:"";position:absolute;pointer-events:none;
+  height:clamp(240px,38vw,560px);
+  background:
+    conic-gradient(from 150deg at 53% -15%,transparent 2deg,#ffe9a01f 10deg,transparent 16deg,
+      #f7d87911 20deg,transparent 23deg,#ffde8327 29deg,transparent 36deg,
+      #f5d47c15 42deg,transparent 54deg,#ffe49b14 59deg,transparent 64deg),
+    radial-gradient(ellipse 60% 55% at 53% 13%,#edc55c29,transparent);
+  mask-image:radial-gradient(ellipse closest-side,#000 22%,transparent);
+}
+.revival-atmosphere::before{top:0;inset-inline:7% 4%;opacity:.73}
+.revival-atmosphere::after{
+  top:48%;inset-inline:14% 2%;opacity:.5;transform:scaleX(-1);
+}
+.revival-mote{
+  --mote:#f6cc72;
+  position:absolute;left:var(--mote-x);top:var(--mote-y);
+  width:var(--mote-size);height:var(--mote-size);border-radius:50%;
+  background:var(--mote);box-shadow:0 0 11px 1px var(--mote);opacity:.82;
+}
+.revival-mote:nth-child(3n+1){--mote:#86e7a3;opacity:.71}
+@media(prefers-reduced-motion:no-preference) and (min-width:900px) and (hover:hover) and (pointer:fine) and (update:fast){
+  .revival-mote{animation:revival-drift var(--mote-time) var(--mote-delay) ease-in-out infinite alternate}
+  .revival-atmosphere::before{animation:revival-light 31s ease-in-out infinite alternate}
+  .revival-atmosphere::after{animation:revival-light-low 47s -19s ease-in-out infinite alternate-reverse}
+}
+@keyframes revival-drift{
+  0%{transform:translate(0,3px);opacity:.48}
+  38%{opacity:.92}
+  72%{opacity:.59}
+  100%{transform:translate(var(--mote-drift),-16px);opacity:.68}
+}
+@keyframes revival-light{
+  0%,59%{opacity:.61}
+  31%{opacity:.82}
+  100%{opacity:.72}
+}
+@keyframes revival-light-low{
+  0%,62%{opacity:.37}
+  34%{opacity:.57}
+  100%{opacity:.46}
+}
+.resurrection-grid .stone-plot{container-type:inline-size;width:100%}
+.resurrection-grid .stone-plot::before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  inset:auto 0 -13px;height:62px;
+  background:radial-gradient(ellipse closest-side at 50% 67%,#f4cc583c,transparent);
+}
+.resurrection-card{
+  --stone:#b9ef9d;--stone-tint:#183927;--rim:#a39057;
+  display:block;aspect-ratio:7 / 10;width:100%;
+  padding:0;text-align:center;border:0;border-radius:0;color:#f3efd9;
+  background:url('/resurrection-frame.png') center/100% 100% no-repeat;
+  box-shadow:none;text-shadow:0 1px 3px #07100d;
+}
+.resurrection-card::before,.resurrection-card::after{content:none}
+.resurrection-card:hover,.resurrection-card:focus-visible{
+  box-shadow:none;filter:brightness(1.05);
+}
+.resurrection-card .seal{
+  position:absolute;left:50%;top:21.6%;transform:translate(-50%,-50%);
+  width:16.5cqi;height:16.5cqi;margin:0;border:0;background:#111c14;color:#f8d98d;
+  font-size:7cqi;overflow:hidden;
+}
+.resurrection-card .seal-logo{width:100%;height:100%}
+.resurrection-card .ticker{
+  position:absolute;left:14%;right:14%;top:39%;color:#f6ecd1;
+  font:700 clamp(.95rem,5.7cqi,1.75rem)/1.12 Georgia,serif;letter-spacing:.025em;
+}
+.resurrection-card>.token-name{
+  position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;
+  clip-path:inset(50%);overflow:hidden;white-space:nowrap;
+}
+.resurrection-card>.fall,.resurrection-card>.fall-label,.resurrection-card>.stone-reading,
+.resurrection-card>.stone-summary,.resurrection-card>.stone-source,.resurrection-card>.stone-footer{display:none}
+.resurrection-reason{
+  position:absolute;left:15%;right:15%;top:43.8%;bottom:17%;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:1.7cqi 1.5cqi;
+  font-family:var(--grave-finance-font);font-variant-numeric:tabular-nums;
+}
+.resurrection-reason .stone-reading{
+  align-content:start;color:#e4e8d1;font-size:clamp(.63rem,3.9cqi,1.19rem);line-height:1.13;font-weight:500;gap:2px;
+}
+.resurrection-reason strong{color:#f3efd9;font:600 clamp(.88rem,5.55cqi,1.78rem)/1.06 var(--grave-finance-font)}
+.resurrection-reason .resurrection-gain{
+  grid-column:1/-1;display:flex;flex-direction:column-reverse;gap:1px;
+  padding-bottom:1.7cqi;border-bottom:1px solid #adba8166;color:#dbedc9;
+}
+.resurrection-gain strong{
+  font:700 clamp(1.8rem,11.8cqi,3.9rem)/1 var(--grave-finance-font);
+  color:#bcf59f;letter-spacing:normal;text-shadow:none;
+}
+@media(max-width:880px){.resurrection-grid{grid-template-columns:repeat(2,minmax(0,390px))}}
+@media(max-width:720px){
+  #resurrection-intro{
+    align-items:end;min-height:477px;padding:194px clamp(20px,5vw,36px) 26px;
+  }
+  #resurrection-intro::before{
+    bottom:auto;height:248px;right:calc((100% - 248px * 2000 / 630) * .06);
+    mask-image:linear-gradient(90deg,transparent 42%,#000 56%),
+      linear-gradient(0deg,transparent 4%,#000 55%);
+    mask-composite:intersect;
+  }
+  .resurrection-intro-copy{max-width:100%}
+  #resurrection-heading{font-size:clamp(2.34rem,8.3vw,3.7rem)}
+}
+@media(max-width:640px){.resurrection-grid{grid-template-columns:minmax(0,390px)}}
+
+.resurrection-view-stone{
+  position:absolute;left:50%;top:88%;transform:translate(-50%,-50%);z-index:1;
+  width:53%;min-height:34px;padding:2px 4px;border:0;
+  border-radius:22px;background:transparent;color:#fff2ce;
+  font:700 clamp(.72rem,4.25cqi,1rem)/1.1 Georgia,serif;
+  text-shadow:0 1px 3px #160e04,0 0 4px #160e04;
+}
+.resurrection-view-stone:hover{background:#fce19b26;filter:none}
+#tombstone-preview{width:min(370px,calc(100% - 28px))}
+#tombstone-preview .dialog-head h2{font-size:1.5rem;margin:0}
+#tombstone-preview-card{display:grid;margin:15px auto 8px;max-width:265px}
+
+
+.flower-tribute{
+  display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;
+  padding:10px 12px;margin:14px 0;border:1px solid #705c75;border-radius:9px;
+  background:#261d31;color:#ede2ed;
+}
+.flower-bloom{font-size:1.5rem;line-height:1;color:#eeb6d5}
+.flower-count{flex:1;min-width:125px;font-size:.875rem}
+.flower-button{min-height:36px;padding:5px 10px;font-size:.8125rem}
+.flower-left .flower-button:disabled{opacity:1;color:#d9efbd;border-color:#70836a}
+
+#rose-confirmation{width:min(405px,calc(100% - 28px))}
+#rose-title{font-size:clamp(1.6rem,6vw,2.35rem)}
+#rose-feedback{color:#f0c5dc}
+#rose-feedback:empty{display:none}
+
+#volume-sort-status{margin-top:12px}
+#resurrection-controls{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 20px;margin-top:8px}
+#resurrection-controls p{margin:0}
+#resurrection-controls .sort{margin:0 0 0 auto}
+.resurrection-grid{margin-top:13px}
+.resurrection-watch-count{display:flex;align-items:center;gap:4px}
+.resurrection-multiplier-info{position:relative;z-index:3}
+#resurrection-multiplier-toggle{
+  display:grid;place-items:center;min-width:27px;min-height:27px;padding:0;border:0;
+  background:transparent;color:var(--muted);font:600 .9rem/1 system-ui,sans-serif;
+}
+#resurrection-multiplier-help{
+  display:none;position:absolute;top:100%;left:0;
+  width:min(15rem,50vw);padding:7px 9px;border:1px solid #739e8359;border-radius:6px;
+  background:#132a21;color:#d8e6d5;font:.74rem/1.35 system-ui,sans-serif;
+}
+.resurrection-multiplier-info:not(.tooltip-dismissed) #resurrection-multiplier-toggle:is([aria-expanded="true"],:focus-visible)+#resurrection-multiplier-help{display:block}
+@media(hover:hover){
+  .resurrection-multiplier-info:not(.tooltip-dismissed):hover #resurrection-multiplier-help{display:block}
+}
+.resurrection-reason .resurrection-volume-comparison{
+  grid-column:1/-1;display:flex;align-items:baseline;justify-content:center;gap:6px;
+  padding-top:1cqi;border-top:1px solid #adba8166;
+}
+.resurrection-volume-comparison strong{color:#bcf59f}
+.resurrection-down strong{color:#e3a0a6}
+.resurrection-quiet strong{color:#aaaead}
+
+
+/* The obituary uses the archive's stone and accent colors without changing the cards. */
+#obituary-page{max-width:1350px;margin-inline:auto}
+#archive-case.obituary{
+  --obituary-accent:var(--lime);
+  --obituary-rule:#594865;
+  --obituary-inset:clamp(9px,2.25vw,20px);
+  --obituary-divider:color-mix(in srgb,var(--obituary-rule) 75%,transparent);
+  display:grid;min-width:0;margin-bottom:22px;
+  background:#191423;border:1px solid var(--obituary-rule);border-radius:14px;
+}
+header .nav-graveyard[aria-current="location"]{border-color:var(--nav-accent)}
+.obituary-back{display:inline-block;margin:2px 0 10px;color:var(--muted);font-size:.95rem;text-decoration:none}
+.obituary-back:hover{color:var(--cream);text-decoration:underline;text-underline-offset:4px}
+#archive-page-status{margin:12px 0 30px;color:var(--muted)}
+@media(min-width:880px){
+  .obituary-research{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,9fr)}
+  .obituary-memory{border-left:1px solid var(--obituary-divider)}
+}
+#archive-case[data-tone="rose"]{--obituary-accent:#ffc0d2}
+#archive-case[data-tone="purple"]{--obituary-accent:#d7caff}
+#archive-case[data-tone="gold"]{--obituary-accent:#ffe0a7}
+.obituary-header{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  grid-template-areas:"eyebrow eyebrow" "identity identity" "actions actions" "status status" "decline tribute";
+  gap:5px 10px;padding:clamp(9px,1.2vw,15px) var(--obituary-inset);border-radius:13px 13px 0 0;
+  background:linear-gradient(120deg,#231c30d9,#191423 80%),url('/tombstone-stone.jpg') center / 420px;
+}
+.obituary-header .eyebrow{grid-area:eyebrow;margin:0;color:var(--obituary-accent);font-size:.76rem;text-transform:uppercase}
+.obituary-identity{grid-area:identity;display:flex;gap:12px;align-items:center}
+.obituary-identity-actions{grid-area:actions;gap:5px}
+.obituary-contract{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap}
+#archive-mint{color:var(--muted);font-size:.85rem;white-space:nowrap}
+.obituary-identity-actions button{min-height:32px;padding:4px 8px;font-size:.82rem}
+#archive-show-tombstone{border-color:var(--obituary-accent);color:var(--obituary-accent)}
+#archive-show-tombstone:hover{background:#ffffff0b}
+#archive-contract-status{grid-area:status;overflow-wrap:anywhere}
+#archive-contract-status:empty{display:none}
+@media(min-width:740px){
+  .obituary-header{
+    grid-template-columns:fit-content(52%) minmax(0,1fr);
+    grid-template-areas:"eyebrow eyebrow" "identity decline" "actions tribute" "status status";
+    column-gap:26px;
+  }
+}
+@media(min-width:880px){
+  .obituary-header{
+    grid-template-columns:minmax(0,1fr) minmax(0,.65fr) minmax(0,1fr);
+    grid-template-areas:"eyebrow eyebrow eyebrow" "identity decline tribute" "actions decline tribute" "status status status";
+    column-gap:clamp(14px,2vw,26px);
+  }
+  .obituary-decline{text-align:center}
+  .obituary-tribute{justify-self:end}
+}
+.obituary-identity>div{min-width:0}
+.obituary-identity .seal{
+  margin:0;flex:none;width:60px;height:60px;
+  color:var(--obituary-accent);border-color:var(--obituary-rule);
+}
+.obituary-identity .seal img{width:43px;height:43px;border-radius:50%;object-fit:contain}
+#archive-title{
+  margin:1px 0 2px;overflow-wrap:anywhere;color:var(--cream);
+  font:600 clamp(1.1rem,2.64vw,1.67rem)/1.12 Cinzel,Georgia,serif;letter-spacing:normal;
+}
+#archive-title:focus{outline:none}
+#archive-ticker{
+  margin:0;color:var(--obituary-accent);
+  font:700 clamp(1.25rem,2.6vw,1.55rem)/1.05 "Barlow Semi Condensed",sans-serif;letter-spacing:.045em;overflow-wrap:anywhere;
+}
+#archive-rip{margin:0;color:var(--muted);font-size:.875rem}
+.obituary-tribute{grid-area:tribute;align-self:center;min-width:0;max-width:100%}
+.obituary-tribute:empty{display:none}
+.obituary-decline{grid-area:decline;align-self:center;min-width:0}
+.obituary-decline strong{
+  display:block;color:var(--obituary-accent);
+  font:700 clamp(1.63rem,5.1vw,2.72rem)/.95 "Barlow Semi Condensed",sans-serif;
+  font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
+}
+#archive-fall-caption{display:block;color:var(--muted);font-size:.875rem;margin-top:2px}
+.obituary-tribute .flower-tribute{margin:0;padding:6px 8px;gap:4px 7px}
+.obituary-tribute .flower-bloom{font-size:1.2rem}
+.obituary-tribute .flower-count{min-width:0;font-size:.8rem}
+.obituary-tribute .flower-button{min-height:30px;padding:3px 8px}
+@media(max-width:739px){
+  .obituary-tribute{justify-self:end}
+  .obituary-tribute .flower-tribute{display:grid;grid-template-columns:auto minmax(0,1fr)}
+  .obituary-tribute .flower-count{overflow-wrap:anywhere}
+  .obituary-tribute .flower-button{grid-column:1/-1}
+}
+.obituary-section{min-width:0;padding:clamp(10px,1.8vw,14px) var(--obituary-inset);border-top:1px solid var(--obituary-divider)}
+.obituary-section h3{
+  margin:0 0 8px;font:600 clamp(1.18rem,3.5vw,1.59rem)/1.2 Cinzel,Georgia,serif;
+}
+.obituary-table{width:100%;table-layout:fixed;border-collapse:collapse;text-align:left}
+.obituary-table th,.obituary-table td{
+  padding:4px clamp(4px,1vw,10px);overflow-wrap:anywhere;vertical-align:middle;line-height:1.25;
+}
+.obituary-table th:first-child{width:36%;padding-left:0}
+.obituary-table thead th{
+  color:var(--obituary-accent);font-size:.78rem;font-weight:700;letter-spacing:.045em;text-transform:uppercase;
+}
+.obituary-table thead th:not(:first-child),.obituary-table td{text-align:right}
+.obituary-table tbody tr{border-top:1px solid #473a50}
+.obituary-table tbody th{font-size:.9rem;font-weight:650}
+.obituary-table tbody small{display:block;color:var(--muted);font-size:.72rem;font-weight:400}
+.obituary-table td{
+  color:#fff;font:600 clamp(1.07rem,3.6vw,1.46rem)/1.15 "Barlow Semi Condensed",sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+.obituary-table tbody td:nth-child(2){color:var(--obituary-accent)}
+.obituary-cap-change{
+  display:grid;gap:1px;margin:8px 0 0;padding:8px 0;
+  border-block:1px solid #473a50;
+}
+.obituary-cap-change>span,.obituary-volume dt{color:var(--muted);font-size:.82rem}
+.obituary-cap-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:3px 0}
+.obituary-cap-stats dt{font-size:.78rem;color:var(--muted);line-height:1.25}
+.obituary-cap-stats dd{margin:2px 0 0;overflow-wrap:anywhere;
+  color:#e8a9c2;font:700 clamp(1.51rem,4.5vw,2.25rem)/1.15 "Barlow Semi Condensed",sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+.obituary-cap-change small{color:var(--muted)}
+.obituary-volume{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0 0}
+.obituary-volume dd{
+  margin:2px 0 0;overflow-wrap:anywhere;
+  font:700 clamp(1.17rem,3.96vw,1.44rem)/1.15 "Barlow Semi Condensed",sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+.obituary-volume details{position:relative;width:fit-content;max-width:100%}
+.obituary-volume summary{width:fit-content;list-style:none;cursor:pointer;text-decoration:underline dotted;text-underline-offset:4px}
+.obituary-volume summary::-webkit-details-marker{display:none}
+.obituary-volume details>span{
+  position:absolute;z-index:2;top:100%;left:0;width:max-content;max-width:min(42vw,260px);
+  padding:5px 8px;border:1px solid var(--obituary-rule);border-radius:5px;background:var(--panel);
+  font-size:.9rem;line-height:1.3;
+}
+.obituary-memory p{max-width:65ch;margin:0;color:#e5d7ef;font:400 clamp(.96rem,1.6vw,1.05rem)/1.55 Georgia,serif}
+.obituary-memory p+p{margin-top:.55em}
+.obituary-chart-options{display:flex;align-items:end;gap:5px 12px;flex-wrap:wrap}
+.obituary-chart-options label{margin:0;font-size:.8rem;font-weight:600}
+.obituary-chart-buttons{display:flex;flex-wrap:wrap;gap:5px}
+.obituary-chart-buttons button{min-height:30px;padding:3px 8px;font-size:.8rem}
+.obituary-chart-buttons [aria-pressed="true"]{
+  background:var(--obituary-accent);color:var(--bg);border-color:var(--obituary-accent);
+}
+.obituary-chart-options .obituary-log{display:flex;min-height:30px;align-items:center;gap:5px}
+.obituary-chart-options .obituary-log input{flex:none;min-height:0;accent-color:var(--obituary-accent)}
+.obituary-chart{position:relative;width:100%;margin-top:7px}
+.obituary-chart canvas{width:100%;height:clamp(270px,46vw,520px)}
+@media(min-width:880px){
+  .obituary-chart canvas{height:clamp(300px,24vw,340px)}
+}
+#archive-chart-note,#archive-chart-help{font-size:.76rem}
+#archive-chart-note{margin-top:9px}
+#archive-chart-tooltip{
+  position:absolute;right:12px;top:20px;pointer-events:none;
+  padding:4px 8px;background:#241b30;border:1px solid var(--obituary-rule);border-radius:5px;
+  color:var(--cream);font-size:.75rem;font-variant-numeric:tabular-nums;
+}
+.obituary-sharing button,.obituary-sharing .primary{min-height:32px;padding:4px 9px;font-size:.84rem}
+#archive-share-status{overflow-wrap:anywhere}
+#archive-share-status:not(:empty){margin-top:7px}
+.obituary-sources{gap:10px;margin-top:6px}
+.obituary-sources .source-link,.obituary-sources button{
+  padding:3px 0;min-height:0;color:var(--muted);font-size:.78rem;font-weight:500;
+}
+.obituary-sources button{border:0;text-decoration:underline;text-underline-offset:2px}
+.obituary-visually-hidden{
+  position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;
+}
+
+#obituary-tombstone-preview{
+  width:min(394px,calc(100% - 24px));max-height:calc(100% - 24px);
+  padding:clamp(10px,2vw,17px);
+}
+#obituary-tombstone-preview .dialog-head{flex-wrap:nowrap;justify-content:space-between}
+#obituary-tombstone-title{font-size:1.45rem;margin:0}
+#obituary-tombstone-preview .dialog-head button{min-height:32px;padding:4px 9px}
+#obituary-tombstone-card{width:min(100%,330px);margin-inline:auto}
+#obituary-tombstone-preview .obituary-preview-stone{cursor:default}
+#obituary-tombstone-preview .obituary-preview-stone:hover{filter:none}
+#obituary-tombstone-preview .obituary-preview-stone .stone-footer{min-height:var(--grave-plate-height)}
+#obituary-tombstone-save{justify-content:center;margin-top:9px}
+#obituary-tombstone-save button{min-height:32px;padding:4px 9px;font-size:.86rem}
+
+.mourned-link{
+  display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:6px 11px;
+  border:1px solid #e8a9c26b;border-radius:8px;color:#e8a9c2;
+  font-size:.875rem;font-weight:650;text-decoration:none;
+}
+.mourned-link:hover{background:#e8a9c21c;border-color:#e8a9c2}
+#most-mourned-page{max-width:750px;margin:0 auto;padding:12px 0 clamp(25px,5vw,60px)}
+#most-mourned-title{
+  margin:20px 0 6px;color:var(--cream);
+  font:600 clamp(1.8rem,4.4vw,3.21rem)/1.1 Cinzel,Georgia,serif;letter-spacing:normal;
+}
+.mourned-subtitle{margin:0 0 4px;color:var(--muted);font-family:Georgia,serif;font-style:italic}
+.mourned-description{margin:0 0 20px;color:var(--muted);font-size:.875rem}
+#mourned-status{margin:0;padding:14px 0;color:var(--muted);border-top:1px solid var(--line)}
+#mourned-status:empty{display:none}
+#mourned-rankings{list-style:none;padding:0;margin:0}
+.mourned-columns{
+  display:grid;grid-template-columns:2.55rem minmax(0,1fr) minmax(72px,82px) minmax(80px,94px) 232px;
+  align-items:center;gap:8px clamp(6px,1.35vw,15px);
+}
+#mourned-headings{
+  padding:5px 8px;color:var(--muted);font-size:.73rem;line-height:1.15;border-bottom:1px solid var(--line);
+}
+#mourned-headings span:first-child{text-align:center}
+.mourned-row{--mourned-rank:#bcb1cd;padding:10px 8px;border-bottom:1px solid var(--line)}
+.mourned-row[data-rank="1"]{--mourned-rank:#e3be79}
+.mourned-row[data-rank="2"]{--mourned-rank:#c6cedd}
+.mourned-row[data-rank="3"]{--mourned-rank:#cc997e}
+.mourned-row:is([data-rank="1"],[data-rank="2"],[data-rank="3"]){
+  box-shadow:inset 2px 0 color-mix(in srgb,var(--mourned-rank) 50%,transparent);
+}
+.mourned-rank{color:var(--mourned-rank);font-size:.9rem;text-align:center;font-variant-numeric:tabular-nums}
+.mourned-token{display:flex;align-items:center;gap:9px;min-width:0;text-decoration:none}
+.mourned-token:hover .mourned-identity span{text-decoration:underline;text-underline-offset:3px}
+.mourned-seal{
+  position:relative;display:grid;place-items:center;flex:none;
+  width:36px;height:36px;border:1px solid var(--line);border-radius:50%;color:#e8a9c2;background:#1d182b;
+}
+.mourned-seal>span{font:700 .72rem/1 "Barlow Semi Condensed",sans-serif}
+.mourned-seal img{position:absolute;inset:1px;object-fit:contain;border-radius:50%;opacity:0}
+.mourned-seal img.is-loaded{opacity:1}
+.mourned-identity{display:grid;min-width:0;overflow-wrap:anywhere}
+.mourned-identity strong{color:#e8a9c2;font:700 1rem/1.15 "Barlow Semi Condensed",sans-serif}
+.mourned-identity span{font-size:.875rem}
+.mourned-metric{display:grid;align-self:center;font-variant-numeric:tabular-nums}
+.mourned-metric strong{font:650 1.1rem/1.15 "Barlow Semi Condensed",sans-serif}
+.mourned-metric small{color:var(--muted);font-size:.72rem}
+.mourned-roses strong{display:flex;align-items:center;gap:3px;color:#e8a9c2;font-size:1.68rem;font-weight:700}
+.mourned-rose-icon{font-size:.78rem}
+.mourned-actions{display:flex;gap:6px;flex-wrap:wrap}
+.mourned-actions button{min-height:36px;padding:5px 8px;font-size:.77rem;white-space:nowrap}
+.mourned-actions button:first-child{border-color:#e8a9c26b;color:#e8a9c2}
+.mourned-actions button:first-child:hover{
+  background:#e8a9c225;border-color:#e8a9c2;box-shadow:0 0 9px #e8a9c237;
+}
+@media(min-width:721px){
+  .mourned-row{padding-block:8px}
+  .mourned-actions{flex-wrap:nowrap;justify-content:flex-end}
+  .mourned-actions button{min-height:34px}
+}
+@media(max-width:720px){
+  .mourned-columns{grid-template-columns:1.85rem minmax(0,1fr) minmax(53px,auto) minmax(64px,auto);gap:7px}
+  .mourned-actions{grid-column:2/-1}
+}
+@media(max-width:380px){
+  .mourned-token{gap:5px}
+  .mourned-seal{width:27px;height:27px}
+  .mourned-seal img{width:23px;height:23px}
+  .mourned-identity span{font-size:.8rem}
+  .mourned-metric small{font-size:.63rem}
+  #mourned-headings{font-size:.68rem}
+}
+
+#signs-of-life{--accordion-accent:#75dca7}
+#archive-method{--accordion-accent:#c9b5de}
+.obituary-accordion{padding-block:9px}
+.obituary-accordion-summary{
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center;gap:10px;list-style:none;cursor:pointer;
+  color:var(--accordion-accent);border-radius:4px;
+}
+.obituary-accordion-summary::-webkit-details-marker{display:none}
+.obituary-accordion-summary:focus-visible{outline:2px solid var(--accordion-accent);outline-offset:3px}
+.obituary-accordion-heading{
+  display:grid;gap:2px;font:600 clamp(1.1rem,2.1vw,1.4rem)/1.2 Cinzel,Georgia,serif;
+}
+.obituary-accordion-description{color:var(--muted);font:400 .8rem/1.35 system-ui,sans-serif}
+.obituary-accordion[open] .obituary-accordion-summary{margin-bottom:8px}
+.obituary-accordion[open] .obituary-chevron{transform:rotate(180deg)}
+.signs-grid,.signs-authorities{
+  display:grid;gap:0 clamp(10px,2vw,22px);margin:0 0 5px;
+}
+.signs-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.signs-authorities{grid-template-columns:repeat(2,minmax(0,1fr))}
+.signs-grid>div,.signs-authorities>div{min-width:0;padding:6px 0;border-top:1px solid var(--obituary-divider)}
+.signs-grid dt,.signs-authorities dt{color:var(--muted);font-size:.75rem}
+.signs-grid dd{
+  margin:2px 0 0;overflow-wrap:anywhere;
+  font:600 clamp(1.15rem,2.5vw,1.45rem)/1.2 "Barlow Semi Condensed",sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+.signs-grid .signs-detail{font:400 .75rem/1.4 system-ui,sans-serif;color:var(--muted)}
+.signs-grid dd a,.signs-authorities a{text-underline-offset:3px}
+.signs-grid dd a:hover,.signs-authorities a:hover{color:var(--cream)}
+.signs-grid dd[id$="-trade"]{font-size:1.08rem}
+.signs-buy{color:#75dca7}
+.signs-sell{color:#e8a9c2}
+.signs-authorities dd{margin:2px 0 0;color:var(--muted);font-size:.82rem;overflow-wrap:anywhere}
+.signs-authorities .signs-authority-active{color:#d8b67c}
+.signs-source,#signs-status{margin:3px 0 0;color:var(--muted);font-size:.78rem}
+.obituary-method-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 22px}
+.obituary-method h4{margin:0;color:var(--cream);font-size:.82rem;font-weight:650}
+.obituary-method p,.obituary-method #archive-note{
+  max-width:76ch;margin:3px 0 0;color:var(--muted);font-size:.78rem;line-height:1.45;
+}
+.obituary-method p:empty{display:none}
+.obituary-method-grid+p{margin-top:8px}
+@media(max-width:560px){
+  .signs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .obituary-method-grid{grid-template-columns:minmax(0,1fr)}
+}
+
+/* The archive keeps its compact toolbar spacing within the shared site width. */
+body:has(#plots[aria-labelledby="plots-title"]:not([hidden])) > header{padding-block:14px}
+#plots[aria-labelledby="plots-title"]{padding-top:10px}
+#plots[aria-labelledby="plots-title"] #plots-title{margin-top:0}
+#plots[aria-labelledby="plots-title"] #archive-actions{
+  margin-block:9px 10px;padding-bottom:8px;
+}
+#plots[aria-labelledby="plots-title"] #archive-toolbar{margin-bottom:14px}
+#plots[aria-labelledby="plots-title"] #plot-panel{position:relative;isolation:isolate}
+.burial-mist{display:none}
+#plots[aria-labelledby="plots-title"] #plot-panel:has(.stone-plot) > .burial-mist{
+  display:block;position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:clip;
+}
+.burial-mist-row{
+  --mist-bank-top:74%;
+  --mist-bank-height:clamp(120px,15vw,220px);
+  --mist-bank-opacity:.26;
+  --mist-wisp-opacity:.20;
+  position:absolute;inset-inline:0;
+  top:calc(var(--mist-grid-top) + var(--mist-row) * var(--mist-step));
+  height:var(--mist-card-height);
+}
+.burial-mist-row:nth-child(2n){--mist-bank-top:79%;--mist-bank-opacity:.21}
+.burial-mist-row:nth-child(3n){--mist-bank-top:69%;--mist-bank-height:clamp(105px,13vw,180px)}
+.burial-mist-row:nth-child(5n){--mist-wisp-opacity:.15}
+.burial-mist-row::before,.burial-mist-row::after,.burial-mist-upper{
+  content:"";position:absolute;inset-inline:0;
+  background:url('/burial-ground-mist.webp') center / 100% 100% no-repeat;
+  filter:sepia(.12) hue-rotate(215deg);
+  mask-image:linear-gradient(90deg,transparent,#000 13% 87%,transparent),
+    linear-gradient(180deg,transparent,#000 17% 70%,transparent);
+  mask-composite:intersect;
+}
+.burial-mist-upper{
+  top:9%;height:48%;inset-inline:6% 9%;opacity:.154;
+}
+.burial-mist-row::before{
+  top:var(--mist-bank-top);height:var(--mist-bank-height);opacity:var(--mist-bank-opacity);
+}
+.burial-mist-row::after{
+  --mist-facing:-1;
+  top:86%;height:clamp(105px,13vw,185px);
+  inset-inline:10% 4%;opacity:var(--mist-wisp-opacity);
+  transform:scaleX(var(--mist-facing));
+}
+.burial-mist-row:nth-child(2n)::before{inset-inline:9% 0}
+.burial-mist-row:nth-child(3n)::before{inset-inline:0 14%}
+.burial-mist-row:nth-child(4n)::after{top:79%;inset-inline:2% 20%}
+@media(prefers-reduced-motion:no-preference) and (min-width:1000px) and (hover:hover) and (pointer:fine) and (update:fast){
+  .burial-mist-row.mist-visible .burial-mist-upper,
+  .burial-mist-row.mist-visible::before{animation:burial-mist-drift 110s ease-in-out infinite alternate}
+  .burial-mist-row.mist-visible::after{animation:burial-mist-drift 157s ease-in-out infinite alternate-reverse}
+}
+@keyframes burial-mist-drift{
+  from{transform:translateX(-12px) scaleX(var(--mist-facing,1))}
+  to{transform:translateX(12px) scaleX(var(--mist-facing,1))}
+}
+#plots[aria-labelledby="plots-title"] #stones{
+  --grave-columns:1;
+  grid-template-columns:repeat(var(--grave-columns),minmax(0,310px));
+  justify-content:space-evenly;
+  margin-top:14px;
+}
+#plots[aria-labelledby="plots-title"] #stones > .stone-plot{
+  --grave-fog:var(--stone-mint);
+  width:clamp(min(100%,220px),89%,100%);justify-self:center;
+  aspect-ratio:1 / 2;isolation:isolate;
+}
+#plots[aria-labelledby="plots-title"] #stones > .stone-plot:has(>.tombstone[data-tone="rose"]){--grave-fog:var(--stone-rose)}
+#plots[aria-labelledby="plots-title"] #stones > .stone-plot:has(>.tombstone[data-tone="purple"]){--grave-fog:var(--stone-purple)}
+#plots[aria-labelledby="plots-title"] #stones > .stone-plot:has(>.tombstone[data-tone="gold"]){--grave-fog:var(--stone-gold)}
+#plots[aria-labelledby="plots-title"] #stones > .stone-plot::before,
+#plots[aria-labelledby="plots-title"] #stones > .stone-plot::after{
+  content:"";position:absolute;pointer-events:none;inset-inline:-12px;
+  mask-image:radial-gradient(ellipse closest-side,#000 28%,transparent);
+}
+#plots[aria-labelledby="plots-title"] #stones > .stone-plot::before{
+  z-index:-1;bottom:-16px;height:122px;
+  background:
+    radial-gradient(ellipse 48% 29% at 30% 74%,color-mix(in srgb,var(--grave-fog) 28%,transparent),transparent),
+    radial-gradient(ellipse 48% 29% at 70% 74%,color-mix(in srgb,var(--grave-fog) 28%,transparent),transparent),
+    radial-gradient(ellipse 60% 47% at 50% 65%,color-mix(in srgb,var(--grave-fog) 29%,transparent),transparent);
+}
+#plots[aria-labelledby="plots-title"] #stones > .stone-plot::after{
+  z-index:0;bottom:-15px;height:32px;
+  background:
+    radial-gradient(ellipse 46% 34% at 30% 56%,color-mix(in srgb,var(--grave-fog) 25%,transparent),transparent),
+    radial-gradient(ellipse 46% 34% at 70% 56%,color-mix(in srgb,var(--grave-fog) 25%,transparent),transparent),
+    radial-gradient(ellipse 54% 46% at 50% 68%,color-mix(in srgb,var(--grave-fog) 22%,transparent),transparent);
+}
+#plots[aria-labelledby="plots-title"] #stones .tombstone{
+  min-height:0;padding-top:clamp(23px,2.35vw,36px);
+}
+#plots[aria-labelledby="plots-title"] #stones .stone-summary{
+  width:94%;flex:1 0 auto;align-content:space-evenly;
+}
+#plots[aria-labelledby="plots-title"] #stones .pulse{
+  font-size:clamp(.74rem,calc(7.06cqi * var(--grave-type-scale,1)),.98rem);
+}
+#plots[aria-labelledby="plots-title"] #stones .stone-comparison strong{
+  font-size:clamp(.735rem,calc(9.25cqi * var(--grave-type-scale,1)),1.27rem);
+}
+#plots[aria-labelledby="plots-title"] #stones .stone-footer{margin-top:10px}
+@media(min-width:500px){
+  #plots[aria-labelledby="plots-title"] #stones{--grave-columns:2}
+}
+@media(min-width:800px){
+  #plots[aria-labelledby="plots-title"] #stones{--grave-columns:3}
+}
+@media(min-width:1100px){
+  #plots[aria-labelledby="plots-title"] #stones{--grave-columns:4}
+}
+@media(min-width:1280px){
+  #plots[aria-labelledby="plots-title"] #stones{
+    --grave-columns:5;
+    --grave-base-gap:clamp(12px,1.4vw,20px);
+    --grave-track:min(310px,calc((100% - 4 * var(--grave-base-gap)) / 5));
+    --grave-card:clamp(min(220px,var(--grave-track)),calc(var(--grave-track) * .89),var(--grave-track));
+    --grave-free-space:calc(100% - 5 * var(--grave-track) - 4 * var(--grave-base-gap));
+    --grave-wider-card:calc(var(--grave-card) * 1.06);
+    grid-template-columns:repeat(5,minmax(0,var(--grave-wider-card)));
+    column-gap:max(6px,calc((var(--grave-base-gap) + var(--grave-free-space) / 6 + var(--grave-track) - var(--grave-card)) * .85 - var(--grave-card) * .075));
+    justify-content:center;
+  }
+  #plots[aria-labelledby="plots-title"] #stones > .stone-plot{--grave-type-scale:.93;width:100%;aspect-ratio:1.06 / 2}
+  #plots[aria-labelledby="plots-title"] #stones .stone-summary{width:95%}
+}
+
+/* Add grid tracks on wide screens and keep prose and comparison rows readable. */
+#most-mourned-page{max-width:none}
+#mourned-headings,#mourned-rankings{max-width:1050px}
+.mourned-description{max-width:68ch}
+
+@media(min-width:791px){
+  #plots[aria-labelledby="daily-heading"] #stones{
+    --daily-original-gap:clamp(12px,1.4vw,20px);
+    grid-template-columns:repeat(4,minmax(0,calc((100% - 3 * var(--daily-original-gap)) * .89 / 4)));
+    column-gap:calc(var(--daily-original-gap) * .85);
+    justify-content:center;
+  }
+}
+@media(min-width:1500px){
+  #plots[aria-labelledby="daily-heading"] #stones{
+    --daily-original-gap:max(20px,calc((100% - 1380px) / 3));
+    grid-template-columns:repeat(4,minmax(0,min(307px,calc((100% - 60px) * .89 / 4))));
+  }
+}
+
+#plots[aria-labelledby="daily-heading"] #stones .tombstone{
+  padding-top:clamp(22px,3.15vw,37px);
+}
+#plots[aria-labelledby="daily-heading"] .stone-summary{padding-block:11px;row-gap:7px}
+@media(min-width:1100px){
+  #plots[aria-labelledby="daily-heading"] #stones :is(.stone-plot,.tombstone){--grave-bottom:17px}
+  #plots[aria-labelledby="daily-heading"] #stones .tombstone{padding-top:clamp(23px,2.1vw,31px)}
+  #plots[aria-labelledby="daily-heading"] .seal{width:34px;height:34px;margin-bottom:4px}
+  #plots[aria-labelledby="daily-heading"] .tombstone .token-name{height:calc(clamp(.95rem,10cqi,1.5rem) * 1.85)}
+  #plots[aria-labelledby="daily-heading"] .tombstone .fall-label{height:1.8em}
+  #plots[aria-labelledby="daily-heading"] .tombstone>.rip-date{margin-bottom:8px}
+  #plots[aria-labelledby="daily-heading"] .stone-summary{padding-block:8px;row-gap:5px}
+}
+@media(max-width:790px){
+  #plots[aria-labelledby="daily-heading"] #stones > .stone-plot{width:89%;justify-self:center}
+}
+#time-machine{margin:0 0 16px}
+.era-selector{display:flex;align-items:flex-start;gap:8px}
+.era-track{flex:0 1 auto;min-width:0;position:relative}
+#era-options{
+  flex:0 1 auto;min-width:0;display:flex;gap:7px;overflow-x:auto;
+  padding:3px;scrollbar-width:thin;
+}
+.era-button{
+  flex:none;height:35px;min-height:35px;gap:6px;padding:2px 13px;border-color:var(--line);
+  font-size:.87rem;font-weight:550;text-align:left;white-space:nowrap;
+}
+@media(min-width:1100px){
+  #era-options{flex-wrap:wrap;overflow:visible}
+}
+@media(min-width:1100px) and (max-width:1640px){
+  #era-options{gap:4px}
+  .era-button{gap:4px;padding-inline:6px;font-size:.79rem}
+}
+.era-button:focus-visible{outline-width:2px;outline-offset:1px}
+.era-info{position:relative;flex:none;margin-top:3px}
+.era-info summary{
+  display:grid;place-items:center;min-width:32px;min-height:35px;
+  cursor:pointer;color:var(--muted);list-style:none;
+}
+.era-info summary::-webkit-details-marker{display:none}
+.era-info[open] summary,.era-info summary:hover{color:var(--cream)}
+#era-basis{
+  position:absolute;z-index:2;right:0;top:100%;width:min(19rem,calc(100vw - 44px));
+  margin:4px 0 0;padding:9px 11px;border:1px solid var(--line);border-radius:7px;
+  background:var(--panel);color:var(--cream);font-size:.75rem;
+}
+.era-button svg{flex:none;color:var(--era-accent)}
+.era-button[aria-pressed="true"]{
+  color:var(--bg);border-color:var(--era-accent);background:var(--era-accent);
+}
+.era-button[aria-pressed="true"] svg{color:inherit}
+.era-count{color:var(--muted);margin-inline-start:2px;font-size:.8em;font-variant-numeric:tabular-nums}
+.era-button[aria-pressed="true"] .era-count{color:inherit;opacity:.75}
+#era-summary{
+  position:relative;margin-top:9px;padding:8px 32px;
+  background:radial-gradient(ellipse at 50% 48%,#24202d80,transparent 90%);
+}
+.era-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 12px;margin:0;text-align:center}
+.era-stats>div{display:flex;flex-direction:column;gap:1px;min-width:0}
+.era-stats dt{order:1;color:var(--muted);font-size:.78rem;line-height:1.25}
+.era-stats dd{
+  display:grid;grid-template-rows:21px minmax(1.85rem,auto);justify-items:center;align-items:center;gap:3px;
+  margin:0;overflow-wrap:anywhere;
+  font:600 1.85rem/1 "Barlow Semi Condensed",sans-serif;font-variant-numeric:tabular-nums;
+}
+.era-collapse{color:#ffe0a7}
+#era-biggest{text-underline-offset:3px}
+.era-method{position:absolute;inset:5px 0 auto auto;margin:0}
+.era-method summary{font-size:.9rem;min-height:28px}
+#era-coverage{
+  position:absolute;z-index:2;right:0;top:100%;width:min(19rem,calc(100vw - 44px));
+  margin:4px 0 0;padding:9px 11px;border:1px solid var(--line);border-radius:7px;
+  background:var(--panel);color:var(--cream);font-size:.75rem;
+}
+@media(max-width:640px){
+  .era-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* Fit full tombstone content into two phone-width columns. */
+@media(min-width:360px) and (max-width:560px){
+  #plots:is([aria-labelledby="daily-heading"],[aria-labelledby="plots-title"]) #stones{
+    --grave-columns:2;
+    grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 8px;
+  }
+  #plots:is([aria-labelledby="daily-heading"],[aria-labelledby="plots-title"]) #stones > .stone-plot{
+    width:100%;aspect-ratio:1 / 2.15;
+  }
+  #plots:is([aria-labelledby="daily-heading"],[aria-labelledby="plots-title"]) #stones :is(.stone-plot,.tombstone){
+    --grave-side:clamp(12px,3.45vw,15px);--grave-bottom:12px;--grave-control-drop:2px;
+    --grave-plate-height:24px;--grave-rose-height:21px;--grave-rose-width:25px;--grave-control-gap:3px;
+  }
+  #plots:is([aria-labelledby="daily-heading"],[aria-labelledby="plots-title"]) #stones .tombstone{
+    min-height:0;padding-top:17%;
+    -webkit-text-size-adjust:100%;text-size-adjust:100%;
+  }
+  #plots:is([aria-labelledby="daily-heading"],[aria-labelledby="plots-title"]) #stones .seal{
+    flex:none;width:27px;height:27px;margin-bottom:7px;
+  }
+  #plots:is([aria-labelledby="daily-heading"],[aria-labelledby="plots-title"]) #stones .seal-logo{width:22px;height:22px}
+  #plots:is([aria-labelledby="daily-heading"],[aria-labelledby="plots-title"]) #stones .ticker{
+    flex:none;width:69%;font-size:clamp(.82rem,3.75vw,1rem);line-height:1.16;
+  }
+  #plots:is([aria-labelledby="daily-heading"],[aria-labelledby="plots-title"]) #stones .token-name{
+    flex:none;width:70%;height:27px;padding:1px 0 0;
+    font-size:clamp(.67rem,8.2cqi,.85rem);line-height:1.1;align-content:center;
+  }
+  #plots:is([aria-labelledby="daily-heading"],[aria-labelledby="plots-title"]) #stones .fall{font-size:clamp(1.18rem,14.5cqi,1.55rem)}
+  #plots:is([aria-labelledby="daily-heading"],[aria-labelledby="plots-title"]) #stones .fall-label{height:1.5em;font-size:.65rem}
+  #plots:is([aria-labelledby="daily-heading"],[aria-labelledby="plots-title"]) #stones .rip-date{margin:3px 0 5px;font-size:.63rem}
+  #plots:is([aria-labelledby="daily-heading"],[aria-labelledby="plots-title"]) #stones .stone-summary{
+    width:89%;flex:1 0 auto;align-content:center;row-gap:4px;padding:5px 3px;
+  }
+  #plots:is([aria-labelledby="daily-heading"],[aria-labelledby="plots-title"]) #stones .stone-heading{padding:2px 5px;font-size:.58rem}
+  #plots:is([aria-labelledby="daily-heading"],[aria-labelledby="plots-title"]) #stones .stone-comparison{
+    grid-template-rows:auto auto;gap:2px 4px;
+  }
+  #plots:is([aria-labelledby="daily-heading"],[aria-labelledby="plots-title"]) #stones .stone-comparison>.stone-reading{font-size:.625rem}
+  #plots:is([aria-labelledby="daily-heading"],[aria-labelledby="plots-title"]) #stones .stone-comparison strong{
+    font-size:clamp(.7rem,9.2cqi,.85rem);line-height:1.12;
+  }
+  #plots:is([aria-labelledby="daily-heading"],[aria-labelledby="plots-title"]) #stones .pulse{margin:5px 0 1px;font-size:.68rem}
+  #plots:is([aria-labelledby="daily-heading"],[aria-labelledby="plots-title"]) #stones .stone-source{height:10px}
+  #plots:is([aria-labelledby="daily-heading"],[aria-labelledby="plots-title"]) #stones .stone-footer{margin-top:3px}
+  #plots:is([aria-labelledby="daily-heading"],[aria-labelledby="plots-title"]) #stones .case-link{
+    width:calc(100% - 2 * (var(--grave-rose-width) + var(--grave-control-gap)));
+    padding:1px 2px;font-size:.66rem;white-space:nowrap;
+  }
+  #plots:is([aria-labelledby="daily-heading"],[aria-labelledby="plots-title"]) #stones .stone-flower-compact{width:27px}
+}
+
+.preview-mobile-save{display:none}
+
+@media(min-width:360px) and (max-width:640px){
+  .resurrection-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 7px}
+  .resurrection-grid .resurrection-card{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  .resurrection-grid .ticker{font-size:clamp(.66rem,6.2cqi,.96rem)}
+  .resurrection-grid .resurrection-reason{left:13%;right:13%;gap:1.2cqi 1.4cqi}
+  .resurrection-grid .resurrection-reason .stone-reading{font-size:clamp(.48rem,4.4cqi,.69rem);gap:0;line-height:1.05}
+  .resurrection-grid .resurrection-reason strong{font-size:clamp(.61rem,6.3cqi,.95rem);white-space:nowrap}
+  .resurrection-grid .resurrection-gain strong{font-size:clamp(1.08rem,12.8cqi,1.72rem)}
+  .resurrection-grid .resurrection-view-stone{min-height:24px;font-size:clamp(.57rem,5.1cqi,.8rem)}
+}
+@media(max-width:640px){
+  .obituary-header{
+    grid-template-columns:minmax(0,1fr);
+    grid-template-areas:"eyebrow" "identity" "actions" "status" "decline" "tribute";
+  }
+  .obituary-tribute{justify-self:stretch}
+  .obituary-tribute .flower-tribute{
+    grid-template-columns:auto minmax(0,1fr) auto;align-items:center;
+  }
+  .obituary-tribute .flower-button{grid-column:auto;white-space:nowrap}
+  .obituary-contract{min-width:0;max-width:100%}
+  #archive-mint{white-space:normal;overflow-wrap:anywhere}
+  .obituary-chart-options{display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
+  .obituary-chart-buttons button{min-height:36px}
+  .lookup-result-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .lookup-result-actions :is(a,button){justify-content:center;text-align:center;height:36px;padding:3px 5px;font-weight:700}
+  .lookup-result-actions .lookup-primary-action{
+    grid-column:1/-1;order:-2;background:var(--lime);border-color:var(--lime);color:#171b0f;
+  }
+  .lookup-result-actions .lookup-show-tombstone{order:-1}
+  .lookup-result-actions .lookup-comeback-action{grid-column:1/-1;order:1}
+  .lookup-result-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lookup-result-metrics>div{min-width:0}
+  .era-track.era-more::after{
+    content:"›";display:grid;place-items:center;position:absolute;right:0;top:3px;
+    width:22px;height:35px;background:linear-gradient(90deg,transparent,var(--bg) 75%);
+    color:#dfc6fb;font-size:1rem;pointer-events:none;
+  }
+  #era-options{padding-inline-end:22px}
+  .aftermath-stat dt{font-size:.82rem;line-height:1.2;text-wrap:balance}
+  .aftermath-stats{row-gap:18px}
+  body.tombstone-preview-open{position:fixed;inset-inline:0;top:var(--preview-scroll-top);width:100%;overflow:hidden}
+  :is(#tombstone-preview,#obituary-tombstone-preview)[open]{
+    position:fixed;inset:0;display:grid;grid-template-columns:minmax(0,1fr) auto;
+    grid-template-rows:auto minmax(0,1fr);align-items:start;gap:6px 8px;
+    width:min(520px,calc(100% - 12px));max-width:none;
+    height:calc(100vh - 12px);height:calc(100dvh - 12px);max-height:none;
+    overflow:hidden;padding:max(8px,env(safe-area-inset-top)) max(9px,env(safe-area-inset-right))
+      max(8px,env(safe-area-inset-bottom)) max(9px,env(safe-area-inset-left));
+  }
+  :is(#tombstone-preview,#obituary-tombstone-preview) .preview-title{
+    position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;
+  }
+  :is(#tombstone-preview,#obituary-tombstone-preview) .dialog-head{
+    grid-area:1 / 2;justify-content:flex-end;margin:0;
+  }
+  :is(#tombstone-preview,#obituary-tombstone-preview) .dialog-head button{min-height:38px;padding:4px 10px}
+  :is(#close-tombstone-preview,#obituary-tombstone-close):focus-visible{
+    outline:none;box-shadow:inset 0 0 0 1px #a197ae;
+  }
+  :is(#tombstone-preview,#obituary-tombstone-preview) .preview-scroll{
+    grid-area:2 / 1 / 3 / -1;align-self:stretch;min-height:0;overflow:auto;overscroll-behavior:contain;
+  }
+  :is(#tombstone-preview-card,#obituary-tombstone-card){
+    width:clamp(175px,calc((100dvh - 125px) / 2),290px);max-width:100%;margin:6px auto 10px;
+  }
+  :is(#tombstone-preview-card,#obituary-tombstone-card) .tombstone{
+    padding-top:17%;
+    -webkit-text-size-adjust:100%;text-size-adjust:100%;
+  }
+  :is(#tombstone-preview-card,#obituary-tombstone-card) .seal{
+    flex:none;width:clamp(26px,10vw,34px);height:clamp(26px,10vw,34px);
+  }
+  :is(#tombstone-preview-card,#obituary-tombstone-card) .seal-logo{
+    width:calc(100% - 7px);height:calc(100% - 7px);
+  }
+  :is(#tombstone-preview-card,#obituary-tombstone-card) .token-name{width:66%}
+  :is(#tombstone-preview-card,#obituary-tombstone-card) .stone-summary{
+    width:84%;padding-inline:5px;
+  }
+  :is(#resurrection-tombstone-save,#obituary-tombstone-save){
+    grid-area:1 / 1;display:flex;justify-content:flex-start;margin:0;
+  }
+  :is(#resurrection-tombstone-save,#obituary-tombstone-save) button{min-height:38px;padding:4px 10px}
+}

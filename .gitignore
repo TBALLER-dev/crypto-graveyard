@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+.npmrc
+.netrc
+**/secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+node_modules/
+.DS_Store
+*.log
+/data/
+/.tombstones.json*
+/.flowers.json*
